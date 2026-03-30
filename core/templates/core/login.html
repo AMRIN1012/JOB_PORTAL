@@ -1,0 +1,58 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="min-height: 75vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem;">
+    <div style="width: 100%; max-width: 440px;">
+
+        <!-- Header -->
+        <div class="text-center" style="margin-bottom: 2rem;">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #6366F1, #22D3EE); border-radius: 1rem; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(99,102,241,0.35); margin-bottom: 1.25rem; font-size: 1.5rem;">
+                {% if role_login == 'HR' %}💼{% elif role_login == 'Candidate' %}🎓{% else %}⚡{% endif %}
+            </div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.35rem;">
+                {% if role_login == 'HR' %}HR Login{% elif role_login == 'Candidate' %}Candidate Login{% else %}Welcome Back{% endif %}
+            </h1>
+            <p style="color: #475569; font-size: 0.9rem;">Sign in to your SmartJob account</p>
+        </div>
+
+        <!-- Card -->
+        <div class="card" style="padding: 2.25rem; border-radius: 1.25rem; box-shadow: 0 8px 48px rgba(0,0,0,0.3);">
+            {% if form.errors %}
+            <div class="alert alert-error" style="margin-bottom: 1.25rem; font-size: 0.85rem;">
+                ❌ Invalid username or password. Please try again.
+            </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+                    <input type="text" name="username" id="id_username" placeholder="Enter username" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="id_password">Password</label>
+                    <input type="password" name="password" id="id_password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 0.95rem; margin-top: 0.5rem; border-radius: 0.75rem;">
+                    Sign In →
+                </button>
+            </form>
+        </div>
+
+        <p class="text-center" style="margin-top: 1.5rem; font-size: 0.875rem; color: #475569;">
+            Don't have an account?
+            {% if role_login == 'HR' %}
+                <a href="{% url 'register_hr' %}" style="color: #67E8F9; font-weight: 600; text-decoration: none;">Create HR Account →</a>
+            {% elif role_login == 'Candidate' %}
+                <a href="{% url 'register_candidate' %}" style="color: #818CF8; font-weight: 600; text-decoration: none;">Create Candidate Account →</a>
+            {% else %}
+                <a href="{% url 'register_hr' %}" style="color: #67E8F9; font-weight: 600; text-decoration: none;">Register as HR</a>
+                &nbsp;&bull;&nbsp;
+                <a href="{% url 'register_candidate' %}" style="color: #818CF8; font-weight: 600; text-decoration: none;">Register as Candidate</a>
+            {% endif %}
+        </p>
+    </div>
+</div>
+{% endblock %}

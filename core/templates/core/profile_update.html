@@ -1,0 +1,59 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="max-width: 640px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+        <div>
+            <p style="font-size: 0.75rem; font-weight: 600; color: #22D3EE; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem;">Account</p>
+            <h1>Update Profile</h1>
+        </div>
+        <a href="{% url 'candidate_dashboard' %}" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.45rem 1rem;">← Back</a>
+    </div>
+
+    <div class="card" style="padding: 2rem; border-radius: 1.25rem;">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <h4 style="margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: #475569;">Personal Details</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div class="form-group">
+                    <label for="id_first_name">First Name</label>
+                    {{ user_form.first_name }}
+                </div>
+                <div class="form-group">
+                    <label for="id_last_name">Last Name</label>
+                    {{ user_form.last_name }}
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="id_email">Email</label>
+                {{ user_form.email }}
+            </div>
+
+            <div style="height: 1px; background: rgba(255,255,255,0.06); margin: 1.5rem 0;"></div>
+
+            <h4 style="margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; color: #475569;">Professional Details</h4>
+            <div class="form-group">
+                <label for="id_skills">Skills</label>
+                <div style="position: relative;">
+                    {{ profile_form.skills }}
+                    <div style="margin-top: 0.4rem; font-size: 0.75rem; color: #475569;">Separate skills with commas, e.g. <em>Python, Django, SQL</em></div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="id_experience">Experience (Years)</label>
+                {{ profile_form.experience }}
+            </div>
+            <div class="form-group">
+                <label for="id_resume">Resume (PDF)</label>
+                {{ profile_form.resume }}
+                <div style="margin-top: 0.4rem; font-size: 0.75rem; color: #475569;">Upload a PDF resume to enable ATS score analysis when you apply for jobs.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; margin-top: 0.5rem; font-size: 0.95rem; border-radius: 0.75rem;">
+                Save Changes →
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 1rem;">
+
+    <!-- Ambient orb -->
+    <div style="position: absolute; width: 500px; height: 500px; background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 0;"></div>
+
+    <div style="position: relative; z-index: 1;">
+        <!-- Tagline pill -->
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(99,102,241,0.12); border: 1px solid rgba(99,102,241,0.3); border-radius: 9999px; padding: 0.4rem 1rem; margin-bottom: 2rem;">
+            <span style="width: 8px; height: 8px; background: #22D3EE; border-radius: 50%; display: inline-block; animation: pulse 2s infinite;"></span>
+            <span style="font-size: 0.8rem; font-weight: 600; color: #A5B4FC; letter-spacing: 0.05em; text-transform: uppercase;">AI-Powered Platform</span>
+        </div>
+
+        <h1 style="font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.25rem;">
+            <span style="background: linear-gradient(135deg, #F1F5F9 30%, #A5B4FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Smart Job</span><br>
+            <span style="background: linear-gradient(135deg, #6366F1, #22D3EE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Portal</span>
+        </h1>
+
+        <p style="font-size: 1.15rem; color: #94A3B8; max-width: 520px; margin: 0 auto 3rem; line-height: 1.7;">
+            Connecting top talent with the best opportunities using intelligent <strong style="color: #A5B4FC;">skill-matching algorithms</strong>.
+        </p>
+
+        {% if not user.is_authenticated %}
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="{% url 'login_hr' %}" class="btn btn-outline" style="font-size: 1rem; padding: 0.85rem 2.25rem; border-radius: 0.75rem; border-color: rgba(34,211,238,0.4);">
+                💼 HR Login
+            </a>
+            <a href="{% url 'login_candidate' %}" class="btn btn-primary" style="font-size: 1rem; padding: 0.85rem 2.25rem; border-radius: 0.75rem;">
+                🎓 Candidate Login
+            </a>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.875rem; color: #475569;">
+            New here? &nbsp;
+            <a href="{% url 'register_hr' %}" style="color: #67E8F9; font-weight: 600; text-decoration: none;">Register as HR</a>
+            &nbsp; or &nbsp;
+            <a href="{% url 'register_candidate' %}" style="color: #818CF8; font-weight: 600; text-decoration: none;">Register as Candidate</a>
+        </p>
+
+        <!-- Feature cards -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 5rem; max-width: 760px; text-align: left;">
+            <div class="card" style="padding: 1.25rem; margin-bottom: 0;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🤖</div>
+                <h3 style="font-size: 0.9rem; margin-bottom: 0.25rem;">AI Matching</h3>
+                <p style="font-size: 0.78rem; color: #475569; line-height: 1.5;">Smart skill-matching that finds your perfect job fit.</p>
+            </div>
+            <div class="card" style="padding: 1.25rem; margin-bottom: 0;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📄</div>
+                <h3 style="font-size: 0.9rem; margin-bottom: 0.25rem;">ATS Checker</h3>
+                <p style="font-size: 0.78rem; color: #475569; line-height: 1.5;">Analyse your resume against any job description instantly.</p>
+            </div>
+            <div class="card" style="padding: 1.25rem; margin-bottom: 0;">
+                <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⚡</div>
+                <h3 style="font-size: 0.9rem; margin-bottom: 0.25rem;">Real-time Feedback</h3>
+                <p style="font-size: 0.78rem; color: #475569; line-height: 1.5;">Get personalised suggestions per job and company.</p>
+            </div>
+        </div>
+
+        {% else %}
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            {% if user.role == 'HR' %}
+            <a href="{% url 'hr_dashboard' %}" class="btn btn-primary" style="font-size: 1rem; padding: 0.85rem 2.25rem; border-radius: 0.75rem;">
+                Go to HR Dashboard →
+            </a>
+            {% else %}
+            <a href="{% url 'candidate_dashboard' %}" class="btn btn-primary" style="font-size: 1rem; padding: 0.85rem 2.25rem; border-radius: 0.75rem;">
+                Go to Dashboard →
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50%       { opacity: 0.3; }
+    }
+</style>
+{% endblock %}

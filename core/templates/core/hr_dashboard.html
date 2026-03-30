@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<!-- Page header -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div>
+        <p style="font-size: 0.75rem; font-weight: 600; color: #22D3EE; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.25rem;">HR Manager</p>
+        <h1>HR Dashboard</h1>
+        <p style="color: #475569; font-size: 0.9rem; margin-top: 0.25rem;">Manage job postings and review applicants.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem;">
+        <a href="{% url 'hr_profile_update' %}" class="btn btn-outline" style="font-size:0.85rem; padding: 0.5rem 1rem;">Edit Profile</a>
+        <a href="{% url 'post_job' %}" class="btn btn-primary" style="font-size:0.85rem; padding: 0.5rem 1.25rem;">+ Post New Job</a>
+    </div>
+</div>
+
+<!-- Stats pill row -->
+<div style="display: flex; gap: 1rem; margin-bottom: 2.5rem;">
+    <div class="card" style="flex: 1; margin-bottom: 0; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem;">
+        <div style="font-size: 1.75rem;">📝</div>
+        <div>
+            <div style="font-size: 1.5rem; font-weight: 800; color: #A5B4FC;">{{ jobs|length }}</div>
+            <div style="font-size: 0.78rem; color: #475569;">Jobs Posted</div>
+        </div>
+    </div>
+    <div class="card" style="flex: 1; margin-bottom: 0; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem;">
+        <div style="font-size: 1.75rem;">👥</div>
+        <div>
+            {% with total=0 %}
+            <div style="font-size: 1.5rem; font-weight: 800; color: #67E8F9;">
+                {% for job in jobs %}{{ job.applications.count|add:0 }}{% endfor %}
+            </div>
+            {% endwith %}
+            <div style="font-size: 0.78rem; color: #475569;">Total Applicants</div>
+        </div>
+    </div>
+</div>
+
+<!-- Jobs table -->
+<div class="card" style="padding: 0; overflow: hidden;">
+    <div style="padding: 1.25rem 1.75rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+        <h2 style="font-size: 1rem; font-weight: 700;">Your Posted Jobs</h2>
+    </div>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: rgba(255,255,255,0.02);">
+                <th style="padding: 0.85rem 1.75rem; text-align: left;">Job Title</th>
+                <th style="padding: 0.85rem 1rem; text-align: left;">Location</th>
+                <th style="padding: 0.85rem 1rem; text-align: left;">Posted</th>
+                <th style="padding: 0.85rem 1rem; text-align: center;">Applicants</th>
+                <th style="padding: 0.85rem 1.75rem; text-align: right;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td style="padding: 1rem 1.75rem; font-weight: 600;">{{ job.title }}</td>
+                <td style="color: #475569; padding: 1rem;">{{ job.location }}</td>
+                <td style="color: #475569; padding: 1rem; font-size: 0.85rem;">{{ job.created_at|date:"M d, Y" }}</td>
+                <td style="padding: 1rem; text-align: center;">
+                    <span class="badge" style="background: rgba(99,102,241,0.12); color: #A5B4FC; border-color: rgba(99,102,241,0.25);">{{ job.applications.count }}</span>
+                </td>
+                <td style="padding: 1rem 1.75rem; text-align: right;">
+                    <a href="{% url 'view_applicants' job.id %}" class="btn btn-outline" style="font-size: 0.78rem; padding: 0.3rem 0.85rem;">View Applicants</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="padding: 3rem; text-align: center; color: #475569;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📭</div>
+                    <div style="font-weight: 600;">No jobs posted yet.</div>
+                    <div style="font-size: 0.85rem; margin-top: 0.25rem;">Click <strong>Post New Job</strong> to get started.</div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

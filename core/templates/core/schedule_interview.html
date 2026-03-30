@@ -1,0 +1,93 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="max-width: 580px; margin: 0 auto;">
+    <!-- Breadcrumb -->
+    <div style="margin-bottom: 1.5rem;">
+        <a href="{% url 'view_applicants' app.job.id %}" style="color: #6366F1; text-decoration: none; font-size: 0.85rem; font-weight: 500;">← Back to Applicants</a>
+    </div>
+
+    <!-- Header -->
+    <div style="margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+        <p style="font-size: 0.75rem; font-weight: 600; color: #22D3EE; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem;">Interview Scheduling</p>
+        <h1 style="margin-bottom: 0.4rem;">Schedule Interview</h1>
+        <p style="color: #475569; font-size: 0.9rem;">
+            Candidate: <strong style="color: #F1F5F9;">{{ app.candidate.first_name }} {{ app.candidate.last_name }}</strong>
+            &bull; Job: <strong style="color: #F1F5F9;">{{ app.job.title }}</strong>
+        </p>
+    </div>
+
+    <div class="card" style="padding: 2rem; border-radius: 1.25rem; border-color: rgba(34,211,238,0.15);">
+        <form method="post">
+            {% csrf_token %}
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="id_interview_date">Interview Date</label>
+                    {{ form.interview_date }}
+                </div>
+                <div class="form-group">
+                    <label for="id_interview_time">Interview Time</label>
+                    {{ form.interview_time }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="id_mode">Mode of Interview</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem;">
+                    <label style="cursor: pointer; position: relative;">
+                        <input type="radio" name="mode" value="Online" id="mode_online" style="position: absolute; opacity: 0;"
+                            {% if form.mode.value != 'Offline' %}checked{% endif %}>
+                        <div id="card_online" style="border: 2px solid #6366F1; border-radius: 0.75rem; padding: 0.85rem; text-align: center; background: rgba(99,102,241,0.1); transition: all 0.2s;">
+                            <div style="font-size: 1.25rem; margin-bottom: 0.2rem;">🌐</div>
+                            <div style="font-weight: 700; color: #A5B4FC; font-size: 0.85rem;">Online</div>
+                            <div style="font-size: 0.72rem; color: #475569;">Video / Meeting Link</div>
+                        </div>
+                    </label>
+                    <label style="cursor: pointer; position: relative;">
+                        <input type="radio" name="mode" value="Offline" id="mode_offline" style="position: absolute; opacity: 0;"
+                            {% if form.mode.value == 'Offline' %}checked{% endif %}>
+                        <div id="card_offline" style="border: 2px solid rgba(255,255,255,0.08); border-radius: 0.75rem; padding: 0.85rem; text-align: center; background: rgba(255,255,255,0.03); transition: all 0.2s;">
+                            <div style="font-size: 1.25rem; margin-bottom: 0.2rem;">🏢</div>
+                            <div style="font-weight: 700; color: #94A3B8; font-size: 0.85rem;">Offline</div>
+                            <div style="font-size: 0.72rem; color: #475569;">In-Person / Venue</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="id_instructions">Instructions / Meeting Link</label>
+                {{ form.instructions }}
+                <p style="font-size: 0.75rem; color: #475569; margin-top: 0.4rem;">For online: paste meeting link. For offline: provide the venue address.</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; margin-top: 0.5rem; font-size: 0.95rem; border-radius: 0.75rem; background: linear-gradient(135deg, #22D3EE, #6366F1);">
+                📅 Confirm Interview Schedule
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const radios = document.querySelectorAll('input[name="mode"]');
+    function updateModeCards() {
+        radios.forEach(r => {
+            const cardId = r.value === 'Online' ? 'card_online' : 'card_offline';
+            const el = document.getElementById(cardId);
+            const label = el.querySelector('div:nth-child(2)');
+            if (r.checked) {
+                el.style.borderColor = '#6366F1';
+                el.style.background = 'rgba(99,102,241,0.1)';
+                label.style.color = '#A5B4FC';
+            } else {
+                el.style.borderColor = 'rgba(255,255,255,0.08)';
+                el.style.background = 'rgba(255,255,255,0.03)';
+                label.style.color = '#94A3B8';
+            }
+        });
+    }
+    radios.forEach(r => r.addEventListener('change', updateModeCards));
+    updateModeCards();
+</script>
+{% endblock %}

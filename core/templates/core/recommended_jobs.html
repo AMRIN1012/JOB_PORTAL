@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+    <h2>Recommended Jobs</h2>
+</div>
+<p style="color: var(--text-muted); margin-bottom: 2rem;">Jobs recommended based on your skills: <strong>{{ user.candidate_profile.skills }}</strong></p>
+
+<div class="grid grid-cols-2 gap-4">
+    {% for item in recommended %}
+        <div class="card">
+            <div class="flex justify-between items-center mb-4">
+                <h3>{{ item.job.title }}</h3>
+                <span class="badge" style="background: var(--success); color: white; padding: 0.5rem 1rem; border-radius: 9999px;">{{ item.score }}% Match</span>
+            </div>
+            
+            <p class="mb-4" style="color: var(--text-muted);">{{ item.job.company }} &bull; {{ item.job.location }}</p>
+            
+            <div class="mb-4">
+                <strong>Required Skills:</strong> <span style="font-size: 0.9rem; color: var(--text-muted);">{{ item.job.required_skills }}</span>
+            </div>
+            
+            <div class="mb-4">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: {{ item.score }}%;"></div>
+                </div>
+            </div>
+
+            <form action="{% url 'apply_job' item.job.id %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Apply Now</button>
+            </form>
+        </div>
+    {% empty %}
+        <div class="card" style="grid-column: span 2; text-align: center;">
+            <p class="mb-4">No recommendations yet.</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Make sure your <a href="{% url 'profile_update' %}">profile skills</a> are up to date and check back later.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

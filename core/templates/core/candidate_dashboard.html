@@ -1,0 +1,124 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<!-- Page header -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div>
+        <p style="font-size: 0.75rem; font-weight: 600; color: #6366F1; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.25rem;">Candidate</p>
+        <h1>Welcome back, {{ user.first_name|default:user.username }} 👋</h1>
+        <p style="color: #475569; font-size: 0.9rem; margin-top: 0.25rem;">Here's a summary of your job search activity.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem;">
+        <a href="{% url 'profile_update' %}" class="btn btn-outline" style="font-size:0.85rem; padding: 0.5rem 1rem;">Edit Profile</a>
+        <a href="{% url 'job_search' %}" class="btn btn-primary" style="font-size:0.85rem; padding: 0.5rem 1.25rem;">Find Jobs →</a>
+    </div>
+</div>
+
+<!-- ── Interview Notifications ── -->
+{% if interview_data %}
+<div style="margin-bottom: 2rem;">
+    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+        <div style="width: 8px; height: 8px; background: #22D3EE; border-radius: 50%; animation: pulse 2s infinite;"></div>
+        <h2 style="font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #22D3EE;">Upcoming Interviews</h2>
+    </div>
+    {% for item in interview_data %}
+    <div class="card" style="border-color: rgba(34,211,238,0.25); background: rgba(34,211,238,0.04); padding: 1.5rem; margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
+                    <span class="badge badge-Interview">Interview</span>
+                    <span style="font-size: 0.78rem; color: #475569;">{{ item.application.job.company }}</span>
+                </div>
+                <h3 style="font-size: 1.05rem; margin-bottom: 0.25rem;">{{ item.application.job.title }}</h3>
+                <p style="color: #475569; font-size: 0.82rem;">Scheduled on {{ item.schedule.scheduled_at|date:"M d, Y" }}</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 1.5rem; font-weight: 800; color: #67E8F9; line-height: 1.1;">{{ item.schedule.interview_date|date:"d M" }}</div>
+                <div style="font-size: 0.85rem; color: #94A3B8; margin-top: 0.1rem;">{{ item.schedule.interview_time|time:"h:i A" }}</div>
+            </div>
+        </div>
+
+        <div style="height: 1px; background: rgba(34,211,238,0.15); margin: 1rem 0;"></div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+            <div>
+                <div style="font-size: 0.7rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem;">Date</div>
+                <div style="font-weight: 600; color: #F1F5F9; font-size: 0.9rem;">📅 {{ item.schedule.interview_date }}</div>
+            </div>
+            <div>
+                <div style="font-size: 0.7rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem;">Time</div>
+                <div style="font-weight: 600; color: #F1F5F9; font-size: 0.9rem;">🕐 {{ item.schedule.interview_time|time:"h:i A" }}</div>
+            </div>
+            <div>
+                <div style="font-size: 0.7rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.25rem;">Mode</div>
+                <div style="font-weight: 600; color: #F1F5F9; font-size: 0.9rem;">
+                    {% if item.schedule.mode == 'Online' %}🌐{% else %}🏢{% endif %}
+                    {{ item.schedule.mode }}
+                </div>
+            </div>
+        </div>
+
+        {% if item.schedule.instructions %}
+        <div style="margin-top: 1rem; background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.15); border-radius: 0.5rem; padding: 0.85rem;">
+            <div style="font-size: 0.7rem; font-weight: 600; color: #6366F1; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem;">
+                {% if item.schedule.mode == 'Online' %}📎 Meeting Link / Instructions{% else %}📍 Venue & Instructions{% endif %}
+            </div>
+            <p style="color: #A5B4FC; font-size: 0.875rem; word-break: break-all;">{{ item.schedule.instructions }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Quick action cards -->
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem;">
+    <a href="{% url 'recommended_jobs' %}" style="text-decoration:none;" class="card" style="margin-bottom: 0; cursor: pointer; text-align: center; padding: 1.5rem; margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+        <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.15rem;">Recommended</div>
+        <div style="font-size: 0.78rem; color: #475569;">AI-matched for your skills</div>
+    </a>
+    <a href="{% url 'my_applications' %}" style="text-decoration:none;" class="card" style="margin-bottom: 0; cursor: pointer; text-align: center; padding: 1.5rem; margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📋</div>
+        <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.15rem;">My Applications</div>
+        <div style="font-size: 0.78rem; color: #475569;">Track status & ATS scores</div>
+    </a>
+    <a href="{% url 'job_search' %}" style="text-decoration:none;" class="card" style="margin-bottom: 0; cursor: pointer; text-align: center; padding: 1.5rem; margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔍</div>
+        <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.15rem;">Browse Jobs</div>
+        <div style="font-size: 0.78rem; color: #475569;">Search all available listings</div>
+    </a>
+    <a href="{% url 'ai_assistant' %}" style="text-decoration:none;" class="card" style="margin-bottom: 0; cursor: pointer; text-align: center; padding: 1.5rem; margin-bottom: 0;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🧠</div>
+        <div style="font-size: 0.95rem; font-weight: 700; color: #F1F5F9; margin-bottom: 0.15rem;">AI Assistant</div>
+        <div style="font-size: 0.78rem; color: #475569;">Get resume & cover letter guidance</div>
+    </a>
+</div>
+
+<!-- Recent jobs section -->
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h2 style="font-size: 1rem; font-weight: 700;">Latest Opportunities</h2>
+        <a href="{% url 'job_search' %}" style="font-size: 0.8rem; color: #818CF8; text-decoration: none; font-weight: 600;">View all →</a>
+    </div>
+
+    {% for job in recent_jobs %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+        <div>
+            <div style="font-weight: 600; font-size: 0.92rem;">{{ job.title }}</div>
+            <div style="color: #475569; font-size: 0.8rem; margin-top: 0.15rem;">{{ job.company }} &bull; {{ job.location }}</div>
+        </div>
+        <a href="{% url 'apply_job' job.id %}" class="btn btn-primary" style="font-size: 0.78rem; padding: 0.35rem 0.9rem; border-radius: 0.5rem; white-space: nowrap;">Apply →</a>
+    </div>
+    {% empty %}
+    <p style="color: #475569; font-size: 0.9rem; padding: 1rem 0; text-align: center;">No jobs available yet.</p>
+    {% endfor %}
+</div>
+
+<style>
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+</style>
+{% endblock %}

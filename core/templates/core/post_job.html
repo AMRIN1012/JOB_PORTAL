@@ -1,0 +1,45 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="max-width: 660px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+        <div>
+            <p style="font-size: 0.75rem; font-weight: 600; color: #22D3EE; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem;">HR</p>
+            <h1>Post a New Job</h1>
+        </div>
+        <a href="{% url 'hr_dashboard' %}" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.45rem 1rem;">← Back</a>
+    </div>
+
+    <div class="card" style="padding: 2.25rem; border-radius: 1.25rem;">
+        <form method="post">
+            {% csrf_token %}
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div class="form-group">
+                    <label for="id_title">Job Title</label>
+                    {{ form.title }}
+                </div>
+                <div class="form-group">
+                    <label for="id_company">Company</label>
+                    {{ form.company }}
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="id_location">Location</label>
+                {{ form.location }}
+            </div>
+            <div class="form-group">
+                <label for="id_description">Job Description</label>
+                {{ form.description }}
+            </div>
+            <div class="form-group">
+                <label for="id_required_skills">Required Skills</label>
+                {{ form.required_skills }}
+                <p style="font-size: 0.75rem; margin-top: 0.4rem; color: #475569;">Comma-separated. e.g. <em>Python, Django, REST API</em></p>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width: 100%; padding: 0.85rem; margin-top: 0.5rem; font-size: 0.95rem; border-radius: 0.75rem;">
+                Post Job →
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

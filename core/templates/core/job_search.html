@@ -1,0 +1,50 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<!-- Header -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+    <div>
+        <p style="font-size: 0.75rem; font-weight: 600; color: #6366F1; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.2rem;">Explore</p>
+        <h1>Find Your Next Role</h1>
+    </div>
+    <a href="{% url 'candidate_dashboard' %}" class="btn btn-outline" style="font-size: 0.85rem; padding: 0.45rem 1rem;">← Dashboard</a>
+</div>
+
+<!-- Search bar -->
+<form method="get" style="display: flex; gap: 0.75rem; margin-bottom: 2rem; max-width: 600px;">
+    <input type="text" name="q" value="{{ query|default:'' }}" placeholder="🔍  Search by title, skill, or company..."
+        style="flex: 1; padding: 0.75rem 1rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; color: #F1F5F9; font-size: 0.9rem; font-family: inherit; transition: border-color 0.2s;">
+    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-size: 0.9rem;">Search</button>
+</form>
+
+<!-- Results -->
+<div class="grid grid-cols-2 gap-4">
+    {% for job in jobs %}
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+        <div>
+            <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem;">{{ job.title }}</h3>
+            <p style="color: #475569; font-size: 0.82rem;">{{ job.company }} &bull; {{ job.location }}</p>
+        </div>
+        <p style="font-size: 0.82rem; color: #94A3B8; line-height: 1.5; flex: 1;">{{ job.description|truncatewords:18 }}</p>
+        <div>
+            <p style="font-size: 0.72rem; font-weight: 600; color: #475569; margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em;">Skills Required</p>
+            <div>
+                {% for skill in job.required_skills.split %}
+                <span class="badge">{{ skill|cut:"," }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        <form action="{% url 'apply_job' job.id %}" method="post" style="margin-top: 0.5rem;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.85rem; padding: 0.55rem; border-radius: 0.625rem;">Apply Now →</button>
+        </form>
+    </div>
+    {% empty %}
+    <div style="grid-column: span 2; text-align: center; padding: 4rem 1rem; color: #475569;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">🔎</div>
+        <div style="font-weight: 600; font-size: 1rem;">No jobs found{% if query %} for "{{ query }}"{% endif %}.</div>
+        <div style="font-size: 0.85rem; margin-top: 0.25rem;">Try different keywords or browse all jobs.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

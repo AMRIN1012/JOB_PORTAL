@@ -1,0 +1,122 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem;">
+    <div style="width: 100%; max-width: 560px;">
+
+        <!-- Header -->
+        <div class="text-center" style="margin-bottom: 2rem;">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #6366F1, #22D3EE); border-radius: 1rem; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(99,102,241,0.35); margin-bottom: 1.25rem; font-size: 1.6rem;">🚀</div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.35rem;">Create an Account</h1>
+            <p style="color: #475569; font-size: 0.9rem;">Join Smart Job Portal and unlock your potential.</p>
+        </div>
+
+        <!-- Card -->
+        <div class="card" style="padding: 2.25rem; border-radius: 1.25rem; box-shadow: 0 8px 48px rgba(0,0,0,0.3);">
+
+            {% if form.errors %}
+            <div class="alert alert-error" style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+                ❌ <span>
+                    {% for field in form %}{% for error in field.errors %}{{ field.label }}: {{ error }}. {% endfor %}{% endfor %}
+                    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                </span>
+            </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- Role selector -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.75rem;">
+                    <label style="cursor: pointer; position: relative;">
+                        <input type="radio" name="role" value="Candidate" id="role_candidate"
+                            {% if form.role.value == 'Candidate' or not form.role.value %}checked{% endif %}
+                            style="position:absolute; opacity:0; width:0; height:0;">
+                        <div id="card_candidate" style="border: 2px solid #6366F1; border-radius: 0.75rem; padding: 1rem; text-align: center; background: rgba(99,102,241,0.1); transition: all 0.2s;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">🎓</div>
+                            <div style="font-weight: 700; color: #A5B4FC; font-size: 0.9rem;">Candidate</div>
+                            <div style="font-size: 0.75rem; color: #475569;">Looking for jobs</div>
+                        </div>
+                    </label>
+                    <label style="cursor: pointer; position: relative;">
+                        <input type="radio" name="role" value="HR" id="role_hr"
+                            {% if form.role.value == 'HR' %}checked{% endif %}
+                            style="position:absolute; opacity:0; width:0; height:0;">
+                        <div id="card_hr" style="border: 2px solid rgba(255,255,255,0.08); border-radius: 0.75rem; padding: 1rem; text-align: center; background: rgba(255,255,255,0.03); transition: all 0.2s;">
+                            <div style="font-size: 1.5rem; margin-bottom: 0.25rem;">💼</div>
+                            <div style="font-weight: 700; color: #94A3B8; font-size: 0.9rem;">HR / Employer</div>
+                            <div style="font-size: 0.75rem; color: #475569;">Posting jobs</div>
+                        </div>
+                    </label>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-group">
+                        <label for="id_first_name">First Name</label>
+                        <input type="text" name="first_name" id="id_first_name" value="{{ form.first_name.value|default:'' }}" placeholder="Jane">
+                    </div>
+                    <div class="form-group">
+                        <label for="id_last_name">Last Name</label>
+                        <input type="text" name="last_name" id="id_last_name" value="{{ form.last_name.value|default:'' }}" placeholder="Doe">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+                    <input type="text" name="username" id="id_username" value="{{ form.username.value|default:'' }}" placeholder="janedoe" required>
+                </div>
+                <div class="form-group">
+                    <label for="id_email">Email</label>
+                    <input type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}" placeholder="jane@example.com">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-group">
+                        <label for="id_password1">Password</label>
+                        <input type="password" name="password1" id="id_password1" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_password2">Confirm</label>
+                        <input type="password" name="password2" id="id_password2" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; margin-top: 0.75rem; font-size: 0.95rem; border-radius: 0.75rem;">
+                    Create Account →
+                </button>
+            </form>
+        </div>
+
+        <p class="text-center" style="margin-top: 1.5rem; font-size: 0.875rem; color: #475569;">
+            Already have an account? <a href="{% url 'login' %}" style="color: #818CF8; font-weight: 600; text-decoration: none;">Sign in</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    const radios = document.querySelectorAll('input[name="role"]');
+    const configs = {
+        Candidate: { card: 'card_candidate', border: '#6366F1', bg: 'rgba(99,102,241,0.1)', textColor: '#A5B4FC' },
+        HR:        { card: 'card_hr',        border: '#6366F1', bg: 'rgba(99,102,241,0.1)', textColor: '#A5B4FC' }
+    };
+
+    function updateCards() {
+        radios.forEach(r => {
+            const cfg  = configs[r.value];
+            const el   = document.getElementById(cfg.card);
+            const span = el.querySelector('div:nth-child(2)');
+            if (r.checked) {
+                el.style.borderColor = cfg.border;
+                el.style.background  = cfg.bg;
+                if (span) span.style.color = cfg.textColor;
+            } else {
+                el.style.borderColor = 'rgba(255,255,255,0.08)';
+                el.style.background  = 'rgba(255,255,255,0.03)';
+                if (span) span.style.color = '#94A3B8';
+            }
+        });
+    }
+    radios.forEach(r => r.addEventListener('change', updateCards));
+    updateCards();
+</script>
+{% endblock %}

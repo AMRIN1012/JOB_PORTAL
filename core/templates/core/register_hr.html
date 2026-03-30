@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 3rem 1rem;">
+    <div style="width: 100%; max-width: 520px;">
+
+        <!-- Header -->
+        <div class="text-center" style="margin-bottom: 2rem;">
+            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #22D3EE, #6366F1); border-radius: 1rem; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(34,211,238,0.3); margin-bottom: 1.25rem; font-size: 1.8rem;">💼</div>
+            <div style="display: inline-block; background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.25); border-radius: 9999px; padding: 0.3rem 0.9rem; margin-bottom: 1rem;">
+                <span style="font-size: 0.75rem; font-weight: 700; color: #67E8F9; letter-spacing: 0.08em; text-transform: uppercase;">HR Portal</span>
+            </div>
+            <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.35rem;">HR Account Registration</h1>
+            <p style="color: #475569; font-size: 0.9rem;">Create your HR account to post jobs and manage applicants.</p>
+        </div>
+
+        <div class="card" style="padding: 2.25rem; border-radius: 1.25rem; border-color: rgba(34,211,238,0.15); box-shadow: 0 8px 48px rgba(0,0,0,0.3);">
+            {% if form.errors %}
+            <div class="alert alert-error" style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+                ❌ <span>
+                    {% for field in form %}{% for error in field.errors %}{{ field.label }}: {{ error }}. {% endfor %}{% endfor %}
+                    {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+                </span>
+            </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-group">
+                        <label for="id_first_name">First Name</label>
+                        <input type="text" name="first_name" id="id_first_name" value="{{ form.first_name.value|default:'' }}" placeholder="Jane">
+                    </div>
+                    <div class="form-group">
+                        <label for="id_last_name">Last Name</label>
+                        <input type="text" name="last_name" id="id_last_name" value="{{ form.last_name.value|default:'' }}" placeholder="Smith">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+                    <input type="text" name="username" id="id_username" value="{{ form.username.value|default:'' }}" placeholder="janesmith_hr" required>
+                </div>
+                <div class="form-group">
+                    <label for="id_email">Company Email</label>
+                    <input type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}" placeholder="hr@company.com">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div class="form-group">
+                        <label for="id_password1">Password</label>
+                        <input type="password" name="password1" id="id_password1" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_password2">Confirm Password</label>
+                        <input type="password" name="password2" id="id_password2" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; margin-top: 0.5rem; font-size: 0.95rem; border-radius: 0.75rem; background: linear-gradient(135deg, #22D3EE, #6366F1);">
+                    Create HR Account →
+                </button>
+            </form>
+        </div>
+
+        <p class="text-center" style="margin-top: 1.5rem; font-size: 0.875rem; color: #475569;">
+            Already have an account? <a href="{% url 'login_hr' %}" style="color: #67E8F9; font-weight: 600; text-decoration: none;">Sign in as HR</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
